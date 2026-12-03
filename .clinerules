@@ -1,0 +1,22 @@
+# .clinerules — buddhavamsa-45-vassa
+
+## Layout (mobile-first)
+- Design for mobile first (max-width ~640px), then scale up.
+- All UI must be touch-friendly: min tap target 44px, legible Burmese text.
+- Responsive layout with Tailwind CSS; no horizontal overflow.
+
+## Theme (respectful Buddhist)
+- Colors:
+  - Parchment cream background: `#FDF8EC`
+  - Deep maroon: `#5B1A18`
+  - Warm gold: `#C59B27`
+- Use maroon for headers/primary text, gold for badges/active states, cream for backgrounds.
+
+## Content
+- All UI text must be in Burmese (မြန်မာ).
+- All Vassa content lives in `src/data/vassaData.json` — do not hardcode Vassa stories/quizzes in components.
+- Game state (progress, badges) persisted to `localStorage`.
+
+## Stack
+- React + Vite + Tailwind CSS.
+- Zero TypeScript/JSX build errors required (`npm run build`).

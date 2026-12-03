@@ -1,0 +1,107 @@
+[
+  {
+    "vassa_number": 1,
+    "title": "ဣသိပတန မိဂဒါဝုန်တော (ဗာရာဏသီ)",
+    "location_mm": "ကာသိတိုင်း",
+    "kingdom_mm": "သန္ညီတဝ eserhtpyaw",
+    "map_coords": { "x": 20, "y": 80 },
+    "badge_name": "ဝ stresses",
+    "story_scenes": [
+      {
+        "scene_id": "v1_s1",
+        "narrative": "ဂautiful",
+        "choice_prompt": "Choose your path:",
+        "choices": ["မညလားကြက္ကသိုလ်သို့", "ရိုးညEmitter"]
+      }
+    ],
+    "quiz": {
+      "question": "Where did the Buddha spend Vassa 1?",
+      "options": ["Jetavana", "Rajgir", "Savatti", "Nalanda"],
+      "answer_index": 0
+    }
+  },
+  {
+    "vassa_number": 2,
+    "title": "ဝေဠုဝန်ကျောင်းတော (ရာဇဂြိုဟ်)",
+    "location_mm": "မဂဓတိုင်း",
+    "kingdom_mm": "တ သာသနာ္",
+    "map_coords": { "x": 40, "y": 65 },
+    "badge_name": "ပိဋကိယ ဂိဇ monaster",
+    "story_scenes": [
+      {
+        "scene_id": "v2_s1",
+        "narrative": "King Bimbisara's donation",
+        "choice_prompt": "How do you respond?",
+        "choices": [".accept immediately", "Offer land instead"]
+      }
+    ],
+    "quiz": {
+      "question": "Who donated the bamboo grove to the Buddha?",
+      "options": ["King Bimbisara", "Anathapindika", "Pasenadi", "Visakha"],
+      "answer_index": 0
+    }
+  },
+  {
+    "vassa_number": 3,
+    "title": "ဝေဠုဝန်ကျောင်းတော (ရာဇဂြိုဟ်)",
+    "location_mm": "ကပိလဝတ်ပြည်",
+    "kingdom_mm": "ရာဟုလာ",
+    "map_coords": { "x": 65, "y": 55 },
+    "badge_name": "တဏ္ဍာရဗီးယားမှု",
+    "story_scenes": [
+      {
+        "scene_id": "v3_s1",
+        "narrative": "Mangrove forest Vassa",
+        "choice_prompt": "Choose action:",
+        "choices": ["Explore the forest", "Return to monastery"]
+      }
+    ],
+    "quiz": {
+      "question": "Where was Vassa 3 located?",
+      "options": ["Mangrove forest", "Mountain cave", "River bank", "City park"],
+      "answer_index": 0
+    }
+  },
+  {
+    "vassa_number": 4,
+    "title": "ဝေဠုဝန်ကျောင်းတော (ရာဇဂြိုဟ်)",
+    "location_mm": "အနာထပိဏ်သူဌေး",
+    "kingdom_mm": "သောတာပန်တုိ",
+    "map_coords": { "x": 80, "y": 40 },
+    "badge_name": "ဇေတဝန်ကျုပညာ",
+    "story_scenes": [
+      {
+        "scene_id": "v4_s1",
+        "narrative": "Establishing new monastery",
+        "choice_prompt": "What do you build first?",
+        "choices": ["Main hall", "Meditation hall", "Dormitory", "Library"]
+      }
+    ],
+    "quiz": {
+      "question": "What was the main goal of Vassa 4?",
+      "options": ["Build a new monastery", "Teach Dharma", "Ordinate monks", "Collect alms"],
+      "answer_index": 0
+    }
+  },
+  {
+    "vassa_number": 5,
+    "title": "မဟာဝုန်တော ကူဋာဂါရသာလာကျောင်း (ဝေသာလီ)",
+    "location_mm": "ဝဇ္ဇီတိုင်း",
+    "kingdom_mm": "မှ großer",
+    "map_coords": { "x": 30, "y": 20 },
+    "badge_name": "မဟာဝုန်းအဝင်",
+    "story_scenes": [
+      {
+        "scene_id": "v5_s1",
+        "narrative": "Great Vassa completion",
+        "choice_prompt": "Final reflection:",
+        "choices": ["Gratitude practice", "Compassion meditation", "Wisdom inquiry", "All of the above"]
+      }
+    ],
+    "quiz": {
+      "question": "What tradition does Vassa 5 represent?",
+      "options": ["Theravada", "Mahayana", "Vajrayana", "Zen"],
+      "answer_index": 0
+    }
+  }
+]
