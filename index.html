@@ -13,23 +13,34 @@
       rel="stylesheet"
     />
 
-    <!-- Tailwind CSS v4 CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind CSS v4 - styles loaded via vite plugin -->
+    <link rel="stylesheet" href="/src/index.css" />
 
-    <!-- Tailwind config via inline script for CDN -->
+    <!-- Runtime Error Boundary: show errors visibly instead of blank white -->
     <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              parchment: '#FDF8EC',
-              maroon: '#5B1A18',
-              gold: '#C59B27',
-            }
-          }
+      window.addEventListener('error', (e) => {
+        console.error('Uncaught JS error:', e.error);
+        if (e.error && !document.getElementById('error-boundary')) {
+          const div = document.createElement('div');
+          div.id = 'error-boundary';
+          div.style = 'position:fixed;top:0;left:0;width:100%;height:100%;background:black;color:white;padding:20px;z-index:9999;font-family:sans-serif';
+          div.innerHTML = '<h2>JavaScript Error Occurred</h2>' + '<pre style="white-space:pre-wrap;font-size:12px;">' + (e.error.message || e.error.toString()) + '</pre>' + '<br/><button onclick="window.location.reload()" style="background:#5B1A18;color:#FDF8EC;padding:8px 16px;border:none;border-radius:4px;cursor:pointer;">Reload Page</button>';
+          document.body.innerHTML = '';
+          document.body.appendChild(div);
         }
-      }
+      });
+
+      window.addEventListener('unhandledrejection', (e) => {
+        console.error('Unhandled Promise Rejection:', e.reason);
+        if (!document.getElementById('error-boundary')) {
+          const div = document.createElement('div');
+          div.id = 'error-boundary';
+          div.style = 'position:fixed;top:80px;left:0;width:100%;height:calc(100%-80px);background:black;color:white;padding:20px;z-index:9999;font-family:sans-serif';
+          div.innerHTML = '<h2>Runtime Error Occurred</h2>' + '<pre style="white-space:pre-wrap;font-size:12px;">' + (e.reason.message || e.reason.toString()) + '</pre>' + '<br/><button onclick="window.location.reload()" style="background:#5B1A18;color:#FDF8EC;padding:8px 16px;border:none;border-radius:4px;cursor:pointer;">Reload Page</button>';
+          document.body.innerHTML = '';
+          document.body.appendChild(div);
+        }
+      });
     </script>
   </head>
   <body class="parchment">
