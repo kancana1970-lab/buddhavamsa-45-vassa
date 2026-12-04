@@ -1,10 +1,9 @@
-import { useState, useEffect } from 'react';
+import React from 'react';
 import vassaData from '../data/vassaData.json';
 
 const MapView = ({ currentVassa, setCurrentVassa, unlockedVassaIds, setUnlockedVassaIds, completedVassaIds, setCompletedVassaIds }) => {
   const totalVassas = vassaData.length;
 
-  // Determine which pins are unlocked/completed
   const pinStates = vassaData.map((vassa, index) => {
     const vassaNum = vassa.vassa_number;
     let state = 'locked';
@@ -53,22 +52,18 @@ const MapView = ({ currentVassa, setCurrentVassa, unlockedVassaIds, setUnlockedV
               />
             </g>
             
-            {/* Vassa Pins */}
             {pinStates.map((vassa, idx) => {
               const { vassa_number, map_coords, title, state, badge_name } = vassa;
               const x = map_coords.x;
               const y = map_coords.y;
-              
-              const pinColor = state === 'completed' ? 'bg-green-600' : state === 'unlocked' ? 'bg-gold' : 'bg-slate-400';
-              const pinRadius = state === 'completed' ? 12 : state === 'unlocked' ? 10 : 8;
               
               return (
                 <g key={vassa_number} className="pin-group cursor-pointer">
                   <circle
                     cx={x}
                     cy={y}
-                    r={pinRadius}
-                    fill={pinColor}
+                    r={8}
+                    fill={state === 'completed' ? 'bg-green-600' : state === 'unlocked' ? 'bg-gold' : 'bg-slate-400'}
                     className={`
                       ${state === 'unlocked' ? 'opacity-100 transition-transform hover:scale-110' : ''}
                       ${state === 'completed' ? 'opacity-100' : ''}

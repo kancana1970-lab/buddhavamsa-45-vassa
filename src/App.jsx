@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import React from 'react';
 import vassaData from './data/vassaData.json';
 import Header from './components/Header';
 import MapView from './components/MapView';

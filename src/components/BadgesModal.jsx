@@ -1,36 +1,27 @@
-import { useState, useEffect } from 'react';
+import React from 'react';
 import vassaData from '../data/vassaData.json';
 
-const BadgesModal = ({ 
-  isOpen, 
-  setIsOpen, 
-  unlockedVassaIds, 
-  completedVassaIds,
-  totalVassas 
-}) => {
+const BadgesModal = ({ isOpen, setIsOpen, unlockedVassaIds, completedVassaIds, totalVassas }) => {
   // Load progress from localStorage
   useEffect(() => {
     const saved = localStorage.getItem('buddhavamsa_progress');
     if (saved) {
       const progress = JSON.parse(saved);
-      // Update state arrays directly (not .current - these are plain arrays)
-      // We'll just re-read from localStorage on each render
+      if (progress.unlockedVassaIds) unlockedVassaIds.current = progress.unlockedVassaIds;
+      if (progress.completedVassaIds) completedVassaIds.current = progress.completedVassaIds;
     }
-  }, []);
+  }, [unlockedVassaIds, completedVassaIds]);
 
   useEffect(() => {
     // Save progress to localStorage on changes
     const saved = {
-      unlockedVassaIds: [...unlockedVassaIds],
-      completedVassaIds: [...completedVassaIds]
+      unlockedVassaIds: Array.from(unlockedVassaIds.current),
+      completedVassaIds: Array.from(completedVassaIds.current)
     };
     localStorage.setItem('buddhavamsa_progress', JSON.stringify(saved));
   }, [unlockedVassaIds, completedVassaIds]);
 
-  // Find Vassa that has been unlocked or completed
-  const vassa = vassaData.find(v => 
-    unlockedVassaIds.includes(v.vassa_number) || completedVassaIds.includes(v.vassa_number)
-  );
+  const vassa = vassaData.find(v => unlockedVassaIds.current.includes(v.vassa_number) || completedVassaIds.current.includes(v.vassa_number));
 
   if (!vassa) {
     return (
@@ -41,8 +32,8 @@ const BadgesModal = ({
   }
 
   const badgeName = vassa.badge_name;
-  const isCompleted = completedVassaIds.includes(vassa.vassa_number);
-  const isUnlocked = unlockedVassaIds.includes(vassa.vassa_number) && !isCompleted;
+  const isCompleted = completedVassaIds.current.includes(vassa.vassa_number);
+  const isUnlocked = unlockedVassaIds.current.includes(vassa.vassa_number) && !isCompleted;
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
