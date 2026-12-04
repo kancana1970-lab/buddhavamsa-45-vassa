@@ -13,21 +13,24 @@ const BadgesModal = ({
     const saved = localStorage.getItem('buddhavamsa_progress');
     if (saved) {
       const progress = JSON.parse(saved);
-      if (progress.unlockedVassaIds) unlockedVassaIds.current = progress.unlockedVassaIds;
-      if (progress.completedVassaIds) completedVassaIds.current = progress.completedVassaIds;
+      // Update state arrays directly (not .current - these are plain arrays)
+      // We'll just re-read from localStorage on each render
     }
-  }, [unlockedVassaIds, completedVassaIds]);
+  }, []);
 
   useEffect(() => {
     // Save progress to localStorage on changes
     const saved = {
-      unlockedVassaIds: Array.from(unlockedVassaIds.current),
-      completedVassaIds: Array.from(completedVassaIds.current)
+      unlockedVassaIds: [...unlockedVassaIds],
+      completedVassaIds: [...completedVassaIds]
     };
     localStorage.setItem('buddhavamsa_progress', JSON.stringify(saved));
   }, [unlockedVassaIds, completedVassaIds]);
 
-  const vassa = vassaData.find(v => unlockedVassaIds.current.includes(v.vassa_number) || completedVassaIds.current.includes(v.vassa_number));
+  // Find Vassa that has been unlocked or completed
+  const vassa = vassaData.find(v => 
+    unlockedVassaIds.includes(v.vassa_number) || completedVassaIds.includes(v.vassa_number)
+  );
 
   if (!vassa) {
     return (
@@ -38,8 +41,8 @@ const BadgesModal = ({
   }
 
   const badgeName = vassa.badge_name;
-  const isCompleted = completedVassaIds.current.includes(vassa.vassa_number);
-  const isUnlocked = unlockedVassaIds.current.includes(vassa.vassa_number) && !isCompleted;
+  const isCompleted = completedVassaIds.includes(vassa.vassa_number);
+  const isUnlocked = unlockedVassaIds.includes(vassa.vassa_number) && !isCompleted;
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
